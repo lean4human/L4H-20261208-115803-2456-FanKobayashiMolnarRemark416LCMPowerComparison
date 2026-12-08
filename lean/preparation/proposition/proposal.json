@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does Lemma 4.15 hold for every real $\\kappa>1$ and every real $\\epsilon>0$, as proposed in Remark 4.16?",
+      "id": "real_parameters",
+      "lean_fragment": "∀ κ ε x₁ x₂ : ℝ, 1 < κ → 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\n\\log\\!\\left(\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n                 {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\\right).",
+      "id": "lcm_power_function",
+      "lean_fragment": "noncomputable def fanKobayashiMolnarF (κ x a : ℝ) : ℝ :=\n  Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in\\{1,2\\}$, let $x_a^{[\\kappa]}(\\epsilon)>1$ be the unique real number with",
+      "id": "inverse_thresholds",
+      "lean_fragment": "1 < x₁ → 1 < x₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F^{[\\kappa]}(x_a^{[\\kappa]}(\\epsilon),a)=\\epsilon.",
+      "id": "inverse_equations",
+      "lean_fragment": "fanKobayashiMolnarF κ x₁ 1 = ε →\n    fanKobayashiMolnarF κ x₂ 2 = ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_2^{[\\kappa]}(\\epsilon)<\\sqrt{2x_1^{[\\kappa]}(\\epsilon)}.",
+      "id": "strict_upper_bound",
+      "lean_fragment": "x₂ < Real.sqrt (2 * x₁)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
+  "reading": {
+    "en": {
+      "contribution": "Remark 4.16 asks whether the strict square-root upper bound holds at every real κ > 1, beyond the original κ ≥ 3/2 proof.",
+      "credit": "Steve Fan, Mits Kobayashi and Grant Molnar proved Lemma 4.15 for κ ≥ 3/2 and proposed the all-κ extension in their 3 November 2025 preprint. TrureTuring’s pinned lemma415 proves the full comparison for every κ > 1.",
+      "motivation": "Lemma 4.15 controls the second inverse threshold and is used to bound higher prime-power layers in Lemma 4.30.",
+      "statement": "Does Lemma 4.15 hold for every real $\\kappa>1$ and every real $\\epsilon>0$, as proposed in Remark 4.16? In the notation of Definition 4.11, the inequality is\n\n$$\nx_2^{[\\kappa]}(\\epsilon)<\\sqrt{2x_1^{[\\kappa]}(\\epsilon)}.\n$$",
+      "title": "Fan–Kobayashi–Molnar Remark 4.16 on Extending the LCM-Power Comparison"
+    },
+    "zh": {
+      "contribution": "评注 4.16 问严格平方根上界是否对所有实数 κ > 1 成立，涵盖原证明未处理的区间 1 < κ < 3/2。",
+      "credit": "Steve Fan、Mits Kobayashi 和 Grant Molnar 在 2025 年 11 月 3 日的预印本中证明了 κ ≥ 3/2 的情形，并提出全参数推广。TrureTuring 的固定声明 lemma415 证明了 κ > 1 的完整比较。",
+      "motivation": "引理 4.15 控制第二个逆函数阈值。引理 4.30 用这一比较估计较高素数幂层的贡献。",
+      "statement": "如评注 4.16 所问，引理 4.15 对任意满足 $\\kappa>1$ 和 $\\epsilon>0$ 的实数参数是否都成立？用定义 4.11 的记号，所问不等式为\n\n$$\nx_2^{[\\kappa]}(\\epsilon)<\\sqrt{2x_1^{[\\kappa]}(\\epsilon)}.\n$$",
+      "title": "Fan–Kobayashi–Molnar 评注 4.16 的最小公倍数幂比较推广"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115803-2456-FanKobayashiMolnarRemark416LCMPowerComparison",
+  "review_scope": {
+    "boundary_cases": "The proof obligation includes κ = 3/2 and every κ in (1, 3/2). The strict lower endpoints κ = 1, ε = 0 and x = 1 are excluded. At a = 1 the term x^a − x vanishes, so its positive real power is zero. The other denominator term is positive.",
+    "correspondence": {
+      "conclusion": "The second inverse threshold is strictly below the nonnegative square root of twice the first.",
+      "correspondence": "The denominator and numerator of the ratio and the natural-log prefactor agree with Definition 4.2. The two equalities in Lean specify the two unique inverse values from Definition 4.11. Theorem 4.3 supplies both values at every ε > 0.",
+      "definitions": "Definition 4.2 gives F as the natural logarithm of the ratio of the two power differences, divided by κ log x. Definition 4.11 uses the inverse of F in x for each fixed layer a ≥ 1 and positive inverse argument ε.",
+      "hypotheses": "The real parameters satisfy κ > 1 and ε > 0. Both bases exceed 1. At layers 1 and 2 their respective F values equal the same ε.",
+      "reviewer": "site-review-Prf7PhxCcbXURzcOcegd4zEaQXrGiadrzAynlyl-8MM",
+      "scope": "The assertion covers the all-κ extension of Lemma 4.15. Remark 4.16 also suggests a sufficient monotonicity argument for an auxiliary power expression. The uniform layer lower bound in Remark 5.5 and the critical-value collision question in section 8 are separate propositions.",
+      "source_statement": "Remark 4.16 in arXiv:2511.02106v1, section 4.1, p. 29, proposes Lemma 4.15 for every real κ > 1. Lemma 4.15, p. 27, states the strict bound for κ ≥ 3/2 and every ε > 0. Here x is the first inverse threshold."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Pow.Real. The later proof imports TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 and applies LcmPowerLemmaFifteen.lemma415. The formal comparison uses no RH hypothesis.",
+    "domains": "κ, ε and the two inverse bases are real. Only layers a = 1 and a = 2 occur.",
+    "nonvacuity": "For each fixed κ > 1 and a equal to 1 or 2, the continuous strictly decreasing F(·, a) has limits +∞ at 1 from above and 0 at +∞ by Theorem 4.3. Thus for every ε > 0 exactly one x > 1 realizes the corresponding equation.",
+    "preparer": "site-publication-0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
+    "reviewer": "site-review-Prf7PhxCcbXURzcOcegd4zEaQXrGiadrzAynlyl-8MM",
+    "source_sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f",
+    "target_digest": "1d4de88c3b15c5fcca70554f6ddd154b955fad3d6eb567d428394b5ed95d7027"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fan",
+      "Mits Kobayashi",
+      "Grant Molnar"
+    ],
+    "locator": "arXiv:2511.02106v1, §4.1, p. 29, Remark 4.16, the proposed extension of Lemma 4.15 (p. 27). Definition 4.2 (pp. 16–17) defines F, and Definition 4.11 (p. 24) defines the inverse values.",
+    "path": "README.md",
+    "prior_credit": "Fan, Kobayashi and Molnar proved Lemma 4.15 for κ ≥ 3/2 and proposed the range κ > 1 in Remark 4.16. The cited TrureTuring theorem lemma415 proves the inequality for any two points in the domain with equal F values at a = 1 and a = 2. Definition 4.11 supplies exactly these equalities for the inverse values at any ε > 0.",
+    "revision": "0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
+    "sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f"
+  },
+  "source_digest": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f",
+  "sources": {
+    "README.md": {
+      "sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\n/-- The expression for F in Definition 4.2, used at x > 1 and a = 1 or 2. -/\nnoncomputable def fanKobayashiMolnarF (κ x a : ℝ) : ℝ :=\n  Real.log (((x ^ (a + 1) - 1) ^ κ - (x ^ a - 1) ^ κ) /\n    ((x ^ (a + 1) - x) ^ κ - (x ^ a - x) ^ κ)) / (κ * Real.log x)\n\ndef wishpool_target_prop : Prop :=\n  ∀ κ ε x₁ x₂ : ℝ, 1 < κ → 0 < ε → 1 < x₁ → 1 < x₂ →\n    fanKobayashiMolnarF κ x₁ 1 = ε →\n    fanKobayashiMolnarF κ x₂ 2 = ε →\n    x₂ < Real.sqrt (2 * x₁)\n",
+    "state": "preparing",
+    "target_digest": "1d4de88c3b15c5fcca70554f6ddd154b955fad3d6eb567d428394b5ed95d7027"
+  },
+  "target_id": "proposition"
+}
