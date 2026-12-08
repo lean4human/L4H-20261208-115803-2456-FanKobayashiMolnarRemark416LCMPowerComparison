@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115803-2456-FanKobayashiMolnarRemark416LCMPowerComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does Lemma 4.15 hold for every real $\\kappa>1$ and every real $\\epsilon>0$, as proposed in Remark 4.16? In the notation of Definition 4.11, the inequality is\n\n$$\nx_2^{[\\kappa]}(\\epsilon)<\\sqrt{2x_1^{[\\kappa]}(\\epsilon)}.\n$$",
+          "title": "Fan–Kobayashi–Molnar Remark 4.16 on Extending the LCM-Power Comparison",
+          "value": "The proposed extension asks whether the second inverse threshold has the same strict square-root bound in the remaining range $1<\\kappa<3/2$, for every positive inverse argument. The comparison is used to bound the contribution of higher prime-power layers in Lemma 4.30."
+        },
+        "zh": {
+          "statement": "如评注 4.16 所问，引理 4.15 对任意满足 $\\kappa>1$ 和 $\\epsilon>0$ 的实数参数是否都成立？用定义 4.11 的记号，所问不等式为\n\n$$\nx_2^{[\\kappa]}(\\epsilon)<\\sqrt{2x_1^{[\\kappa]}(\\epsilon)}.\n$$",
+          "title": "Fan–Kobayashi–Molnar 评注 4.16 的最小公倍数幂比较推广",
+          "value": "这一推广问对每个正的逆函数自变量，第二个逆函数阈值在余下的 $1<\\kappa<3/2$ 范围内是否仍满足同一严格平方根上界。引理 4.30 用这一比较估计较高素数幂层的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steve Fan",
+          "Mits Kobayashi",
+          "Grant Molnar"
+        ],
+        "locator": "arXiv:2511.02106v1, §4.1, p. 29, Remark 4.16, the proposed extension of Lemma 4.15 (p. 27). Definition 4.2 (pp. 16–17) defines F, and Definition 4.11 (p. 24) defines the inverse values.",
+        "path": "README.md",
+        "prior_credit": "Fan, Kobayashi and Molnar proved Lemma 4.15 for κ ≥ 3/2 and proposed the range κ > 1 in Remark 4.16. The cited TrureTuring theorem lemma415 proves the inequality for any two points in the domain with equal F values at a = 1 and a = 2. Definition 4.11 supplies exactly these equalities for the inverse values at any ε > 0.",
+        "revision": "0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
+        "sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f"
+      },
+      "state": "preparing",
+      "target_digest": "1d4de88c3b15c5fcca70554f6ddd154b955fad3d6eb567d428394b5ed95d7027"
+    }
+  }
 }
