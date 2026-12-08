@@ -24,6 +24,30 @@
           "value": "这一推广问对每个正的逆函数自变量，第二个逆函数阈值在余下的 $1<\\kappa<3/2$ 范围内是否仍满足同一严格平方根上界。引理 4.30 用这一比较估计较高素数幂层的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "The proof obligation includes κ = 3/2 and every κ in (1, 3/2). The strict lower endpoints κ = 1, ε = 0 and x = 1 are excluded. At a = 1 the term x^a − x vanishes, so its positive real power is zero. The other denominator term is positive.",
+        "correspondence": {
+          "conclusion": "The second inverse threshold is strictly below the nonnegative square root of twice the first.",
+          "correspondence": "The denominator and numerator of the ratio and the natural-log prefactor agree with Definition 4.2. The two equalities in Lean specify the two unique inverse values from Definition 4.11. Theorem 4.3 supplies both values at every ε > 0.",
+          "definitions": "Definition 4.2 gives F as the natural logarithm of the ratio of the two power differences, divided by κ log x. Definition 4.11 uses the inverse of F in x for each fixed layer a ≥ 1 and positive inverse argument ε.",
+          "hypotheses": "The real parameters satisfy κ > 1 and ε > 0. Both bases exceed 1. At layers 1 and 2 their respective F values equal the same ε.",
+          "reviewer": "site-review-Prf7PhxCcbXURzcOcegd4zEaQXrGiadrzAynlyl-8MM",
+          "scope": "The assertion covers the all-κ extension of Lemma 4.15. Remark 4.16 also suggests a sufficient monotonicity argument for an auxiliary power expression. The uniform layer lower bound in Remark 5.5 and the critical-value collision question in section 8 are separate propositions.",
+          "source_statement": "Remark 4.16 in arXiv:2511.02106v1, section 4.1, p. 29, proposes Lemma 4.15 for every real κ > 1. Lemma 4.15, p. 27, states the strict bound for κ ≥ 3/2 and every ε > 0. Here x is the first inverse threshold."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Pow.Real. The later proof imports TrureTuring at 319003fd4fb142c40fd66dcc33ac1295944461b1 and applies LcmPowerLemmaFifteen.lemma415. The formal comparison uses no RH hypothesis.",
+        "domains": "κ, ε and the two inverse bases are real. Only layers a = 1 and a = 2 occur.",
+        "evidence": {
+          "audit_sha256": "cf690651574dcf0ead6b2fe4fe0794c1ad6c8acaaf7c9c283c9230b66f0713df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "376c747ee668902b0c7d6d451c6ce6ac6b0ac43af4b78950b720ff5b36344947"
+        },
+        "nonvacuity": "For each fixed κ > 1 and a equal to 1 or 2, the continuous strictly decreasing F(·, a) has limits +∞ at 1 from above and 0 at +∞ by Theorem 4.3. Thus for every ε > 0 exactly one x > 1 realizes the corresponding equation.",
+        "preparer": "site-publication-0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
+        "reviewer": "site-review-Prf7PhxCcbXURzcOcegd4zEaQXrGiadrzAynlyl-8MM",
+        "source_sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f",
+        "target_digest": "1d4de88c3b15c5fcca70554f6ddd154b955fad3d6eb567d428394b5ed95d7027"
+      },
       "source": {
         "authors": [
           "Steve Fan",
@@ -36,7 +60,7 @@
         "revision": "0e0b5df9a65fffc9f9a4615c0d3b8c15193cb3cf",
         "sha256": "930c41334295aa1686ebce614749d87224546b7fa9a86d2a63d35b2a5b76911f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d4de88c3b15c5fcca70554f6ddd154b955fad3d6eb567d428394b5ed95d7027"
     }
   }
